@@ -1,0 +1,10 @@
+caso,modelo,n_layouts,deficit_max,pares_turbina_direcao_ge_1
+"Fila de 15 turbinas a 2D, vento de 270° (alinhado)",jensen_centro,1,0.8377593406454581,0
+"Fila de 15 turbinas a 2D, vento de 270° (alinhado)",jensen_area,1,0.8377593406454581,0
+"Fila de 15 turbinas a 2D, vento de 270° (alinhado)",gaussiano,1,0.5976148157366985,0
+"Malha hexagonal de 36 turbinas a 2D, 360 direções",jensen_centro,1,0.790798361315857,0
+"Malha hexagonal de 36 turbinas a 2D, 360 direções",jensen_area,1,0.7672474534895211,0
+"Malha hexagonal de 36 turbinas a 2D, 360 direções",gaussiano,1,0.5634692000979968,0
+"Layouts finais de E1 a E6, 240 direções",jensen_centro,700,0.8236364712580053,0
+"Layouts finais de E1 a E6, 240 direções",jensen_area,700,0.8113447782914203,0
+"Layouts finais de E1 a E6, 240 direções",gaussiano,700,0.5737557236941602,0

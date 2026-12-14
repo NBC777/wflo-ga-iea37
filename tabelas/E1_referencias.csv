@@ -1,0 +1,13 @@
+modelo,layout,aep_GWh,eta_pct,ganho_sobre_base_pct
+jensen_centro,IEA37 base,601.677,56.952,0.0
+jensen_centro,IEA37 par2 (publicado),802.614,75.972,33.396
+jensen_centro,Grade 6x6,923.543,87.419,53.495
+jensen_centro,Escalonada,717.306,67.897,19.218
+jensen_area,IEA37 base,618.758,58.569,0.0
+jensen_area,IEA37 par2 (publicado),766.672,72.57,23.905
+jensen_area,Grade 6x6,774.733,73.333,25.208
+jensen_area,Escalonada,642.126,60.781,3.777
+gaussiano,IEA37 base,737.883,69.845,0.0
+gaussiano,IEA37 par2 (publicado),849.37,80.398,15.109
+gaussiano,Grade 6x6,842.215,79.721,14.139
+gaussiano,Escalonada,745.886,70.603,1.085

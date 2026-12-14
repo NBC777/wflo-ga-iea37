@@ -1,0 +1,11 @@
+# Python dependencies (CPU only).
+# The results in the paper were produced with Python 3.13.18, numpy 2.5.5,
+# pandas 3.1.2, scipy 1.18.1, matplotlib 3.11.2, DEAP 1.4 and PyWake 2.6.20
+# (see tabelas/ambiente*.txt, written by the scripts at each run).
+numpy>=2.0
+pandas>=2.2
+scipy>=1.11
+matplotlib>=3.8
+pyyaml>=6.0
+deap==1.4.1
+py_wake==2.6.20

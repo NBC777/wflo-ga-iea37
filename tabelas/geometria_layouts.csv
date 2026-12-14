@@ -1,0 +1,11 @@
+layout,viz_mediana_D,viz_p10_D,frac_fronteira
+ag_gaussiano,3.2046,2.1251,0.338
+ag_jensen_area,2.9296,2.0479,0.3009
+ag_jensen_centro,2.8045,2.0254,0.2472
+hc_gaussiano,3.6069,2.4404,0.2889
+hc_jensen_area,3.2571,2.3805,0.2417
+hc_jensen_centro,3.2785,2.1721,0.2176
+IEA37 base,5.1561,5.1282,0.5
+IEA37 par2 (publicado),4.2754,3.0364,0.3611
+Grade 6x6,4.3514,4.3514,0.1111
+Escalonada,4.1395,4.1395,0.0556

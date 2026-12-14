@@ -1,0 +1,16 @@
+otimizado_com,avaliado_com,aep_medio,aep_dp
+jensen_centro,jensen_centro,794.166,7.698
+jensen_centro,jensen_area,694.684,8.562
+jensen_centro,gaussiano,785.67,6.847
+jensen_area,jensen_centro,768.936,7.575
+jensen_area,jensen_area,743.848,4.084
+jensen_area,gaussiano,817.551,4.383
+gaussiano,jensen_centro,766.246,11.754
+gaussiano,jensen_area,739.45,6.547
+gaussiano,gaussiano,827.071,5.341
+IEA37 base,jensen_centro,601.677,0.0
+IEA37 base,jensen_area,618.758,0.0
+IEA37 base,gaussiano,737.883,0.0
+Grade 6x6,jensen_centro,923.543,0.0
+Grade 6x6,jensen_area,774.733,0.0
+Grade 6x6,gaussiano,842.215,0.0

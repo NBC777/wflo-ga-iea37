@@ -1,0 +1,12 @@
+\begin{tabular}{lllrrrrr}
+\toprule
+Modelo & Rosa na otimização & Método & $n$ & AEP, 16 dir. & AEP, 240 dir. & DP (240) & Ganho 240 dir. (\%) \\
+\midrule
+Gaussiano & 16 dir. & AG & 30 & 827,1 & 765,0 & 7,1 & 1,14 \\
+Gaussiano & 16 dir. & SLSQP (gradiente) & 30 & 817,7 & 744,6 & 7,8 & $-1{,}56$ \\
+Gaussiano & 16 dir. & Subida de encosta & 30 & 829,3 & 748,7 & 5,6 & $-1{,}02$ \\
+Gaussiano & 64 dir. & AG & 30 & 792,3 & 794,7 & 4,5 & 5,06 \\
+Gaussiano & 64 dir. & SLSQP (gradiente) & 30 & 775,2 & 780,0 & 3,6 & 3,13 \\
+Gaussiano & 64 dir. & Subida de encosta & 30 & 784,0 & 788,3 & 3,2 & 4,22 \\
+\bottomrule
+\end{tabular}

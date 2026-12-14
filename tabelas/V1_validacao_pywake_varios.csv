@@ -1,0 +1,19 @@
+layout,modelo,erro_max_direcao
+Participante 2,gaussiano,4.878146506179706e-16
+Participante 2,jensen_area,5.779730149128921e-16
+Participante 2,jensen_centro,5.296883969074683e-16
+Aleatório 1,gaussiano,4.496822824074388e-16
+Aleatório 1,jensen_area,1.6886563804437514e-15
+Aleatório 1,jensen_centro,3.848147528059201e-16
+Aleatório 2,gaussiano,3.7960126233290527e-16
+Aleatório 2,jensen_area,6.311521777720381e-16
+Aleatório 2,jensen_centro,4.2407205641222375e-16
+Aleatório 3,gaussiano,6.916484455305314e-16
+Aleatório 3,jensen_area,9.960236571614944e-16
+Aleatório 3,jensen_centro,3.8021810136993273e-16
+Aleatório 4,gaussiano,4.495047512129009e-16
+Aleatório 4,jensen_area,1.6317348830581902e-15
+Aleatório 4,jensen_centro,4.2843130671517876e-16
+Aleatório 5,gaussiano,3.73162924414649e-16
+Aleatório 5,jensen_area,4.4875622310206585e-16
+Aleatório 5,jensen_centro,5.737348360568409e-16

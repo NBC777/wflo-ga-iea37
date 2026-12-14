@@ -1,0 +1,6 @@
+A,B,mediana_A,mediana_B,A12,p,p_holm
+sbx_el0,troca_turbinas_el1,734.89669,742.63534,0.12889,0.0,0.0
+sbx_el1,troca_turbinas_el1,734.8575,742.63534,0.12111,0.0,0.0
+troca_turbinas_el0,troca_turbinas_el1,740.59809,742.63534,0.34333,0.03778,0.03778
+troca_turbinas_el1,um_ponto_el0,742.63534,727.74805,0.96444,0.0,0.0
+troca_turbinas_el1,um_ponto_el1,742.63534,730.11628,0.98778,0.0,0.0

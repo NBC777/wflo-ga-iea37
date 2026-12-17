@@ -24,9 +24,9 @@ PT_EN = [
     ("AG otimizado com Gaussiano", "GA optimized with Gaussian"),
     ("Subida de encosta, otimizado c/", "HC, optimized with"),
     ("AG, otimizado c/", "GA, optimized with"),
-    ("IEA37 par2 (publicado)", "IEA37 participant 2 (published)"),
-    ("Participante 2 (publicado)", "IEA37 participant 2 (published)"),
-    ("Participante 2 (16 dir.)", "Participant 2 (16 dir.)"),
+    ("IEA37 par2 (publicado)", "IEA37 sub2 (published)"),
+    ("Participante 2 (publicado)", "IEA37 sub2 (published)"),
+    ("Participante 2 (16 dir.)", "IEA37 sub2 (16 dir.)"),
     ("Layout-base IEA37", "IEA37 baseline"),
     ("IEA37 base ", "IEA37 baseline "),
     ("IEA37 base&", "IEA37 baseline&"),
@@ -108,9 +108,11 @@ def traduzir(tex):
         tex = tex.replace(pt, en)
     for pt, en in PALAVRAS:
         tex = tex.replace(pt, en)
-    tex = re.sub(r"\$ a \$", "$ to $", tex)  # "5.8 a 14.9" -> "to"
+    tex = re.sub(r"\$ a \$", "$ to $", tex)    # "5.8 a 14.9" -> "to"
     tex = re.sub(r"\bAG\b", "GA", tex)
     tex = re.sub(r"(\d) 000 eval\.", r"\1,000 eval.", tex)   # "10 000 eval." -> "10,000 eval."
+    # IC "[a; b]" -> "[a, b]" (padrão em inglês, como no manuscrito)
+    tex = re.sub(r"(\[[^\]\n]*?)\s*;\s*([^\]\n]*\])", r"\1, \2", tex)
     return tex
 
 
@@ -125,3 +127,7 @@ def main(entrada, saida):
 
 if __name__ == "__main__":
     main(*sys.argv[1:3])
+    
+    
+    
+    

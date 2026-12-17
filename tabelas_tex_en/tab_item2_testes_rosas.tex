@@ -1,0 +1,18 @@
+\begin{tabular}{lllrrrrr}
+\toprule
+Model & Method & Roses (A vs. B) & Mean A & Mean B & $\hat{A}_{12}$ & $\Delta_{\mathrm{HL}}$ [95\% CI] & $p_{\mathrm{Holm}}$ \\
+\midrule
+Gaussian & GA & 64 vs. 16 & 794.6 & 765.0 & 1.00 & 30.1 [26.6, 32.9] & $< 10^{-4}$ \\
+Gaussian & GA & 128 vs. 64 & 797.0 & 794.6 & 0.62 & 2.0 [$-0.5$, 5.0] & 0.4219 \\
+Gaussian & GA & 240 vs. 128 & 796.3 & 797.0 & 0.46 & $-0.5$ [$-3.1$, 1.9] & 1.0000 \\
+Gaussian & Hill climbing & 64 vs. 16 & 788.3 & 748.7 & 1.00 & 40.2 [37.4, 42.4] & $< 10^{-4}$ \\
+Gaussian & Hill climbing & 128 vs. 64 & 789.8 & 788.3 & 0.61 & 1.4 [$-0.6$, 3.4] & 0.4219 \\
+Gaussian & Hill climbing & 240 vs. 128 & 790.0 & 789.8 & 0.51 & 0.1 [$-2.0$, 2.6] & 1.0000 \\
+Jensen (area) & GA & 64 vs. 16 & 696.6 & 647.9 & 1.00 & 48.8 [44.3, 53.7] & $< 10^{-4}$ \\
+Jensen (area) & GA & 128 vs. 64 & 701.1 & 696.6 & 0.64 & 4.0 [$-0.4$, 8.5] & 0.2104 \\
+Jensen (area) & GA & 240 vs. 128 & 702.5 & 701.1 & 0.57 & 2.0 [$-2.7$, 6.3] & 0.7109 \\
+Jensen (area) & Hill climbing & 64 vs. 16 & 670.8 & 625.3 & 1.00 & 45.4 [41.7, 48.9] & $< 10^{-4}$ \\
+Jensen (area) & Hill climbing & 128 vs. 64 & 679.4 & 670.8 & 0.86 & 8.5 [5.3, 11.7] & $< 10^{-4}$ \\
+Jensen (area) & Hill climbing & 240 vs. 128 & 680.2 & 679.4 & 0.53 & 0.5 [$-3.3$, 4.1] & 0.7172 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,12 @@
+\begin{tabular}{llllrrrrr}
+\toprule
+Model & Optimization & B (A = SLSQP) & Evaluation & Mean A & Mean B & $\hat{A}_{12}$ & $\Delta_{\mathrm{HL}}$ [95\% CI] & $p_{\mathrm{Holm}}$ \\
+\midrule
+Gaussian & 16 dir. & GA & 16 dir. & 817.7 & 827.1 & 0.14 & $-9.1$ [$-12.3$, $-6.1$] & $< 10^{-4}$ \\
+Gaussian & 16 dir. & GA & 240 dir. & 744.6 & 765.0 & 0.02 & $-20.1$ [$-23.4$, $-16.0$] & $< 10^{-4}$ \\
+Gaussian & 16 dir. & Hill climbing & 16 dir. & 817.7 & 829.3 & 0.10 & $-11.4$ [$-14.3$, $-8.7$] & $< 10^{-4}$ \\
+Gaussian & 16 dir. & Hill climbing & 240 dir. & 744.6 & 748.7 & 0.35 & $-3.2$ [$-6.6$, $-0.1$] & 0.0451 \\
+Gaussian & 64 dir. & GA & 240 dir. & 780.0 & 794.7 & 0.00 & $-14.7$ [$-16.9$, $-12.4$] & $< 10^{-4}$ \\
+Gaussian & 64 dir. & Hill climbing & 240 dir. & 780.0 & 788.3 & 0.03 & $-8.2$ [$-10.1$, $-6.3$] & $< 10^{-4}$ \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,12 @@
+\begin{tabular}{lllrrrrr}
+\toprule
+Model & Optimization rose & Method & $n$ & AEP, 16 dir. & AEP, 240 dir. & SD (240) & Gain, 240 dir. (\%) \\
+\midrule
+Gaussian & 16 dir. & GA & 30 & 827.1 & 765.0 & 7.1 & 1.14 \\
+Gaussian & 16 dir. & SLSQP (gradient) & 30 & 817.7 & 744.6 & 7.8 & $-1.56$ \\
+Gaussian & 16 dir. & Hill climbing & 30 & 829.3 & 748.7 & 5.6 & $-1.02$ \\
+Gaussian & 64 dir. & GA & 30 & 792.3 & 794.7 & 4.5 & 5.06 \\
+Gaussian & 64 dir. & SLSQP (gradient) & 30 & 775.2 & 780.0 & 3.6 & 3.13 \\
+Gaussian & 64 dir. & Hill climbing & 30 & 784.0 & 788.3 & 3.2 & 4.22 \\
+\bottomrule
+\end{tabular}

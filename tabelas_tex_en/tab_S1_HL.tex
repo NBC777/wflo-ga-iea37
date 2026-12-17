@@ -1,0 +1,34 @@
+\begin{tabular}{llllrr}
+\toprule
+Exp. & Model & A & B & $\Delta_{\mathrm{HL}}$ (GWh) & IC 95\% (GWh) \\
+\midrule
+E1 & Jensen (center) & GA & Hill climbing & $-21.75$ & [$-25.61$, $-17.13$] \\
+E1 & Jensen (center) & GA & Random search & 135.14 & [132.22, 138.47] \\
+E1 & Jensen (center) & Hill climbing & Random search & 156.94 & [153.26, 160.75] \\
+E1 & Jensen (area) & GA & Hill climbing & $-1.64$ & [$-5.71$, 3.02] \\
+E1 & Jensen (area) & GA & Random search & 102.67 & [100.56, 104.92] \\
+E1 & Jensen (area) & Hill climbing & Random search & 104.29 & [99.69, 108.23] \\
+E1 & Gaussian & GA & Hill climbing & $-2.12$ & [$-4.76$, 0.18] \\
+E1 & Gaussian & GA & Random search & 81.72 & [79.41, 84.29] \\
+E1 & Gaussian & Hill climbing & Random search & 84.07 & [82.02, 86.03] \\
+E2 & Jensen (area) & SBX, sem elit. & Troca, com elit. & $-9.03$ & [$-13.10$, $-5.55$] \\
+E2 & Jensen (area) & SBX, com elit. & Troca, com elit. & $-9.02$ & [$-11.83$, $-6.26$] \\
+E2 & Jensen (area) & Troca, sem elit. & Troca, com elit. & $-2.56$ & [$-5.39$, $-0.08$] \\
+E2 & Jensen (area) & Um ponto, sem elit. & Troca, com elit. & $-14.65$ & [$-17.35$, $-12.37$] \\
+E2 & Jensen (area) & Um ponto, com elit. & Troca, com elit. & $-13.96$ & [$-17.51$, $-11.13$] \\
+E3 & Jensen (area) & Penalty, $\mu = 1$ & Repair & $-123.61$ & [$-127.45$, $-117.45$] \\
+E3 & Jensen (area) & Penalty, $\mu = 10$ & Repair & $-94.56$ & [$-105.18$, $-87.07$] \\
+E3 & Jensen (area) & Penalty, $\mu = 100$ & Repair & $-30.58$ & [$-35.92$, $-25.86$] \\
+E3 & Jensen (area) & Penalty, $\mu = 1000$ & Repair & $-25.49$ & [$-31.17$, $-20.71$] \\
+E5 (AEP 240 dir.) & Gaussian & GA, 64 dir. & GA, 16 dir. & 30.17 & [26.65, 32.92] \\
+E5 (AEP 240 dir.) & Gaussian & Hill climbing, 64 dir. & Hill climbing, 16 dir. & 40.24 & [37.40, 42.46] \\
+E5 (AEP 240 dir.) & Gaussian & GA, 16 dir. & Hill climbing, 16 dir. & 16.72 & [12.84, 19.65] \\
+E5 (AEP 240 dir.) & Gaussian & GA, 64 dir. & Hill climbing, 64 dir. & 6.27 & [4.11, 8.92] \\
+E5 (AEP 240 dir.) & Jensen (area) & GA, 64 dir. & GA, 16 dir. & 48.90 & [44.28, 53.67] \\
+E5 (AEP 240 dir.) & Jensen (area) & Hill climbing, 64 dir. & Hill climbing, 16 dir. & 45.37 & [41.78, 49.00] \\
+E5 (AEP 240 dir.) & Jensen (area) & GA, 16 dir. & Hill climbing, 16 dir. & 22.89 & [17.82, 26.73] \\
+E5 (AEP 240 dir.) & Jensen (area) & GA, 64 dir. & Hill climbing, 64 dir. & 26.25 & [22.10, 29.82] \\
+E6 (50000 eval.) & Gaussian & GA & Hill climbing & 2.04 & [$-3.58$, 8.98] \\
+E6 (50000 eval.) & Jensen (area) & GA & Hill climbing & 2.02 & [$-4.52$, 9.77] \\
+\bottomrule
+\end{tabular}

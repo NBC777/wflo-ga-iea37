@@ -1,4 +1,23 @@
-resultados/
+Gitignore
+ · TXT
+# Official IEA37 data: cloned by the user (see README)
 iea37-wflo-casestudies/
+ 
+# Raw results: archived at Zenodo, not in Git
+resultados/
+casos/*/resultados/
+zenodo/
+*.pkl
+*.pkl.tmp
+ 
+# Packages, logs and drafts
+*.zip
+log*.txt
+README_zenodo.md
+ 
+# Python
 __pycache__/
 *.pyc
+.venv/
+.ipynb_checkpoints/
+

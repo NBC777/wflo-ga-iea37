@@ -11,18 +11,18 @@ import matplotlib.pyplot as plt
 from matplotlib.ticker import FuncFormatter, FixedLocator, NullLocator
 from scipy import stats
 
-import idioma  # [V11] IEA37_LANG=en: figuras em inglês, ponto decimal
+import idioma  # IEA37_LANG=en: figuras em inglês, ponto decimal
 
 TAMANHOS = (16, 36, 64)
 MODELOS = ("gaussiano", "jensen_area")
 NOMES = {"gaussiano": "Gaussiano", "jensen_area": "Jensen (área)"}
-COR = {"ag": "#1f77b4", "hc": "#ff7f0e"}          # as mesmas cores das outras figuras
+COR = {"ag": "#1f77b4", "hc": "#ff7f0e"}   # as mesmas cores das outras figuras
 ROT = {"ag": "AG", "hc": "Subida de encosta"}
 CINZA = "#6B6B6B"
-LARGURA = 6.3                                       # \textwidth do manuscrito (A4, margens de 2,5 cm)
+LARGURA = 6.3   # \textwidth do manuscrito (A4, margens de 2,5 cm)
 D, DMIN = 130.0, 260.0
 RAIO = {16: 1300.0, 36: 2000.0, 64: 3000.0}
-TOL_M = 1.0                                         # violação considerada (m)
+TOL_M = 1.0    # violação considerada (m)
 
 
 def estilo():
@@ -195,7 +195,6 @@ def spearman(part):
 
 # Figuras
 
-
 def _pontos_e_media(ax, xpos, v, cor, rng, marcador="o"):
     v = np.asarray(v, float)
     ax.scatter(xpos + rng.uniform(-0.06, 0.06, len(v)), v, s=5, color=cor, alpha=0.35, lw=0, zorder=2)
@@ -260,15 +259,15 @@ def fig_ag_menos_hc(s):
         ax.set_yticks(range(len(TAMANHOS)), [f"{N} turbinas" for N in TAMANHOS])
         ax.set_ylim(len(TAMANHOS) - 0.5, -0.5)
         ax.set_title(NOMES[m], loc="center")
-        ax.set_xlabel("AG − subida de encosta (% do AEP)")
+        ax.set_xlabel("AG:  subida de encosta (% do AEP)")
         virgula(ax, "x")
     letra(axs[0], "a", dx=-0.32)
     letra(axs[1], "b", dx=-0.08)
     for ax in axs:
-        ax.text(1.0, 1.02, "AG melhor →", transform=ax.transAxes, fontsize=8, color=CINZA,
+        ax.text(1.0, 1.02, "AG melhor -->", transform=ax.transAxes, fontsize=8, color=CINZA,
                 ha="right", va="bottom")
     fig.legend(*axs[0].get_legend_handles_labels(), loc="lower center", ncol=3, bbox_to_anchor=(0.55, -0.02),
-               title="Direções na otimização → na avaliação", title_fontsize=8)
+               title="Direções na otimização --> na avaliação", title_fontsize=8)
     fig.tight_layout(rect=(0, 0.14, 1, 1))
     return fig
 
@@ -352,7 +351,7 @@ def fig_participantes(part, sp):
 
 
 def fig_setores(modelo="jensen_area"):
-    """[V11] AEP por setor de 22,5 graus (gravado por v4_robustez.py direcoes em
+    """AEP por setor de 22,5 graus (gravado por v4_robustez.py direcoes em
     tabelas/R2_aep_por_setor_<modelo>.csv): layout-base e melhores layouts do AG
     otimizados com 16 e com 64 direções, avaliados com 16 e com 240 direções."""
     arq = f"tabelas/R2_aep_por_setor_{modelo}.csv"
@@ -380,6 +379,62 @@ def fig_setores(modelo="jensen_area"):
     return fig
 
 
+def tab_rosa_casos():
+    """Tabela da sensibilidade à rosa (como tab_rosa do caso de 36 turbinas)
+    para os parques de 16 e 64 turbinas, a partir de casos/nN/tabelas/item1_rosa.csv:
+    layout-base, grade regular (melhor rotação para cada modelo) e média dos 30
+    layouts do AG otimizados com 16 direções, avaliados com 16 a 240 direções, e o
+    ganho sobre o layout-base com 240 direções."""
+    nomes_mod = {"jensen_centro": "Jensen (centro)", "jensen_area": "Jensen (área)",
+                 "gaussiano": "Gaussiano"}
+    for n, grade in ((16, r"Grade $4\times4$"), (64, r"Grade $8\times8$")):
+        arq = f"casos/n{n}/tabelas/item1_rosa.csv"
+        if not os.path.exists(arq):
+            print(f"[rosa] {arq} não encontrado; rode antes: python script/v5_itens.py item1 --n {n}")
+            continue
+        r = pd.read_csv(arq)
+        dirs = sorted(r.n_dir.unique())
+        linhas = [r"\begin{tabular}{ll" + "r" * len(dirs) + "r}", r"\toprule",
+                  "Modelo & Layout & " + " & ".join(str(d) for d in dirs)
+                  + r" & Ganho 240 dir. (\%) \\", r"\midrule"]
+        for m in ("jensen_centro", "jensen_area", "gaussiano"):
+            x = r[r.modelo == m].set_index("n_dir").loc[dirs]
+            b240 = x.loc[240, "base"]
+            for k, (col, rot) in enumerate((("base", "Layout-base IEA37"), ("grade", grade),
+                                            ("ag", "AG (média)"))):
+                g = 100 * (x.loc[240, col] / b240 - 1)
+                ini = nomes_mod[m] if k == 0 else ""
+                linhas.append(f"{ini} & {rot} & " + " & ".join(_tex(v) for v in x[col])
+                              + f" & {_tex(g)} \\\\")
+        linhas += [r"\bottomrule", r"\end{tabular}"]
+        open(f"tabelas_tex/tab_V11_rosa_n{n}.tex", "w", encoding="utf-8").write("\n".join(linhas) + "\n")
+        print(f"tabelas_tex/tab_V11_rosa_n{n}.tex")
+
+
+def tab_e5_ag_hc():
+    """[V11] AG x subida de encosta no E5 (36 turbinas), avaliação com 240 direções:
+    medianas, A12 e p de Holm (tabelas/E5_testes_ag_hc.csv) e o deslocamento de
+    Hodges-Lehmann com IC de 95% (tabelas/S1_hodges_lehmann.csv)."""
+    a1, a2 = "tabelas/E5_testes_ag_hc.csv", "tabelas/S1_hodges_lehmann.csv"
+    if not (os.path.exists(a1) and os.path.exists(a2)):
+        print("[E5 AG x subida] faltam E5_testes_ag_hc.csv ou S1_hodges_lehmann.csv")
+        return
+    t, hl = pd.read_csv(a1), pd.read_csv(a2)
+    hl = hl[hl.exp.str.startswith("E5")]
+    nomes_mod = {"jensen_area": "Jensen (área)", "gaussiano": "Gaussiano"}
+    linhas = [r"\begin{tabular}{llrrrrr}", r"\toprule",
+              r"Modelo & Rosa na otimização & Mediana AG & Mediana subida & $\hat{A}_{12}$ (AG) & "
+              r"$\Delta_{\mathrm{HL}}$ [IC 95\%] & $p_{\mathrm{Holm}}$ \\", r"\midrule"]
+    for _, x in t.iterrows():
+        h = hl[(hl.modelo == x.modelo) & (hl.A == f"ag_{x.rosa_otim}dir") & (hl.B == f"hc_{x.rosa_otim}dir")].iloc[0]
+        p = r"$< 10^{-4}$" if x.p_holm < 1e-4 else _tex(x.p_holm, 4)
+        linhas.append(f"{nomes_mod[x.modelo]} & {x.rosa_otim} dir. & {_tex(x.mediana_ag)} & {_tex(x.mediana_hc)} & "
+                      f"{_tex(x.A12_ag_sobre_hc, 2)} & {_tex(h.HL_A_menos_B)} [{_tex(h.IC95_inf)}; {_tex(h.IC95_sup)}] & {p} \\\\")
+    linhas += [r"\bottomrule", r"\end{tabular}"]
+    open("tabelas_tex/tab_V11_E5_ag_hc.tex", "w", encoding="utf-8").write("\n".join(linhas) + "\n")
+    print("tabelas_tex/tab_V11_E5_ag_hc.tex")
+
+
 def gerar_tudo():
     estilo()
     for p in ("figuras", "tabelas", "tabelas_tex"):
@@ -397,6 +452,8 @@ def gerar_tudo():
         idioma.traduzir_figura(fig)
         fig.savefig(f"figuras/{nome}.pdf")
         print(f"figuras/{nome}.pdf")
+    tab_rosa_casos()
+    tab_e5_ag_hc()
     print("tabelas_tex/tab_V10_sintese.tex\ntabelas_tex/tab_V10_spearman.tex")
     print(sp.round(3).to_string(index=False))
     return figs, s, sp, part

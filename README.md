@@ -1,6 +1,6 @@
 # How much of a wind farm layout gain comes from the optimizer?
 
-Code and results for the study **"Wind farm layout optimization with a genetic algorithm: how much of the estimated gain comes from the optimizer, the wake model and the wind-rose discretization?"** by Gabriel Fernandes Thomaz, Ana Luísa de Matos Machado Cunha and Nancy Baygorrea (Universidade Estadual do Norte Fluminense Darcy Ribeiro, UENF, Brazil).
+Code and results for the study **"How much of the gain obtained with a genetic algorithm comes from the optimizer? Wake criterion and wind-rose discretization in IEA Wind Task 37 wind farm layout optimization"** by Gabriel Fernandes Thomaz, Ana Luísa de Matos Machado Cunha and Nancy Baygorrea (Universidade Estadual do Norte Fluminense Darcy Ribeiro, UENF, Brazil).
 
 > **Status:** manuscript submitted for publication. The reference and DOI will be added here once available.
 
@@ -20,14 +20,14 @@ We tried to separate these effects in a controlled way, on a benchmark whose AEP
 
 ## What we found, in short
 
-All numbers below come from the runs in this repository (30 runs per configuration, same evaluation budget for every method). The article gives the full results, statistics and caveats.
+All numbers below come from the runs behind this repository (30 runs per configuration, same evaluation budget for every method; the per-run results are archived at Zenodo, see [Data](#data)). The article gives the full results, statistics and caveats.
 
-- With the 16-direction wind rose of the case, the GA and a simple hill climbing raised the AEP by **10-21%** over the baseline layout in the continuous wake models. With 36 turbines the two methods were statistically equivalent within ±1% of the AEP, even with five times the budget. A regular grid, only rotated, beat the mean of both in all three farm sizes.
-- When the same layouts were re-evaluated with **240 directions**, the GA layouts kept only **−0.5% to 1.8%** of gain, and the hill-climbing layouts fell below the baseline.
+- With the 16-direction wind rose of the case, the GA and a simple hill climbing raised the AEP by **10-21%** over the baseline layout in the continuous wake models. With 36 turbines the two methods were statistically equivalent within ±1% of the AEP, even with five times the budget. A regular grid, only rotated, beat the mean of both in all three farm sizes under this rose.
+- When the same layouts were re-evaluated with **240 directions**, the GA layouts kept only **-0.5% to 1.8%** of gain, and the hill-climbing layouts fell below the baseline.
 - Optimizing directly with **64 directions** brought the gain back to **3.3-9.5%** (GA) and **2.9-5.4%** (hill climbing); finer roses added little for the GA.
-- Under the refined evaluation, the GA outperformed hill climbing in all scenarios examined.
+- Under the refined evaluation, the GA outperformed hill climbing in all scenarios examined with the continuous wake models.
 - For the published IEA37 layouts, the AEP with 16 directions showed no significant positive correlation with the AEP with 240 directions.
-- Layouts optimized with the "centre" criterion of the Jensen model lost **3.8-5.0%** when re-evaluated with the Gaussian model, against **0.8-1.2%** with the area-overlap version.
+- Re-evaluated with the Gaussian model, layouts optimized with the "centre" criterion of the Jensen model lost **3.8-5.0%** relative to layouts optimized with the Gaussian model itself, against **0.8-1.2%** for the area-overlap version.
 
 In this case, the wind-rose discretization weighed more on the estimated gain than the choice of optimizer.
 
@@ -48,19 +48,21 @@ wflo-ga-iea37/
 │   ├── v5_figuras.py          summary figures and tables built from the saved CSV files
 │   ├── iea37_casos.py         official data of the 16- and 64-turbine farms (do not edit)
 │   ├── idioma.py              figure labels in Portuguese (default) or English
-│   └── traduzir_tabelas.py    English version of the LaTeX tables (labels and decimal point only)
+│   ├── traduzir_tabelas.py    English version of the LaTeX tables (labels and decimal point only)
+│   └── exportar_zenodo.py     exports the raw results to open formats (CSV) for the Zenodo archive
 ├── tabelas/                   CSV results with full precision + software versions of each run
-├── tabelas_tex/               LaTeX tables used in the article
+├── tabelas_tex/               LaTeX tables (Portuguese labels)
+├── tabelas_tex_en/            the same tables in English (used in the article)
 ├── figuras/                   figures (PDF)
 └── casos/
-    ├── n16/                   everything for the 16-turbine farm (same sub-folders)
-    └── n64/                   everything for the 64-turbine farm
+    ├── n16/                   16-turbine farm: tabelas/, tabelas_tex/, tabelas_tex_en/, figuras/
+    └── n64/                   64-turbine farm: the same sub-folders
 ```
 
 Two folders are **not** in the repository on purpose (see `.gitignore`):
 
 - `iea37-wflo-casestudies/`: the official IEA37 repository, which you clone yourself (instructions below);
-- `resultados/`: one `.pkl` file per optimization run, with the final layout and its history. These raw results are archived separately at: **[DOI to be added]**.
+- `resultados/` and `casos/n*/resultados/`: one `.pkl` file per optimization run (1,980 runs in total), with the final layout and its history. These raw results are archived at Zenodo (see [Data](#data)).
 
 A small note on names: the code was written in Portuguese, so the output folders are called `resultados` (results), `tabelas` (tables) and `figuras` (figures). Some method names in the code follow the same logic: `ag` is the GA, `hc` is hill climbing (*subida de encosta*) and `aleat` is random search.
 
@@ -73,7 +75,7 @@ Everything runs on a normal computer, on CPU, with Python 3.10 or newer, on Linu
 ### 1. Get the code and the official case data
 
 ```bash
-git clone https://github.com/<user>/wflo-ga-iea37.git
+git clone https://github.com/NBC777/wflo-ga-iea37.git
 cd wflo-ga-iea37
 git clone --depth 1 https://github.com/byuflowlab/iea37-wflo-casestudies.git
 ```
@@ -160,7 +162,7 @@ Run `item5` last, so that it includes the extended E6 and E8.
 python script/v5_figuras.py
 ```
 
-This takes a few seconds and runs no optimization. It reads the CSV files of the three farm sizes and writes the summary figures (`figuras/V10_*.pdf`, `figuras/V11_setores_jensen_area.pdf`) and tables (`tabelas_tex/tab_V10_*.tex`).
+This takes a few seconds and runs no optimization. It reads the CSV files of the three farm sizes and writes the summary figures (`figuras/V10_*.pdf`, `figuras/V11_setores_jensen_area.pdf`) and tables (`tabelas_tex/tab_V10_*.tex`, `tabelas_tex/tab_V11_*.tex`).
 
 ### Only want to redraw tables and figures?
 
@@ -229,8 +231,8 @@ Each run also writes the exact software versions it used to `tabelas/ambiente*.t
 
 - **The case is deliberately simple.** It has a single wind speed, equal to the rated speed of the turbine, so power is very sensitive to the wake deficit. Percentage gains are therefore larger than they would be at a real site.
 - **The 16-direction rose is the official specification** of the case, and we keep it to compare with the published values. The refined roses (32 to 720 directions) split each 22.5° sector into equal parts; the article also checks a non-uniform split.
-- **Constraints:** turbines must stay inside the circular boundary and at least 2 rotor diameters apart. Two published 36-turbine layouts break the spacing rule; the code reports them and the article analyses the results with and without them.
-- **Budgets:** every method gets the same number of AEP evaluations (10,000, or 50,000 in E6 and E8). Hill climbing counts rejected moves too; repair of infeasible layouts is not counted.
+- **Constraints:** turbines must stay inside the circular boundary and at least 2 rotor diameters apart. Some published layouts break these rules by more than 1 m (sub5 and sub7 with 36 and 64 turbines, sub12 with 16); the code reports them and the article analyses the results with and without them.
+- **Budgets:** every method gets the same number of AEP evaluations (10,000, or 50,000 in E6 and E8). Hill climbing counts rejected moves too (a moved turbine that leaves the circle is projected onto the boundary, and the move is rejected if it violates the spacing); repair of infeasible layouts in the GA is not counted.
 
 ---
 
@@ -242,14 +244,28 @@ Baker, N. F., Stanley, A. P. J., Thomas, J. J., Ning, A., and Dykes, K. (2019). 
 
 ---
 
+## Data
+
+The raw results are archived at Zenodo: **[DOI to be added]**. The record contains:
+
+| File | Content |
+|---|---|
+| `runs.csv` | one row per run: experiment, farm size, method, wake model, operator, rose, budget, seed, final AEP, run time |
+| `layouts.csv.gz` | final layout of every run (coordinates in metres) |
+| `history_ga.csv.gz`, `history_hc.csv.gz` | convergence histories (GA per generation; hill climbing and SLSQP per evaluation) |
+| `summary_tables.zip` | the CSV files of `tabelas/` and `casos/n*/tabelas/` |
+| `raw_pickle.zip` | the original `.pkl` files written by the scripts |
+
+To rebuild every table and figure **without running any optimization**, unzip `raw_pickle.zip` inside the project folder (it recreates `resultados/` and `casos/n*/resultados/`) and run the commands of [Reproducing the article](#reproducing-the-article) with `--so-analisar`, then `python script/v5_figuras.py`. Already saved runs are never repeated.
+
 ## How to cite
 
 If this code or these results are useful to you, please cite the article (full reference to be added after publication) and this repository (see `CITATION.cff`).
 
 ## License
 
-**[To be defined by the authors.]**
+Code: MIT License (see `LICENSE`). Tables and figures: CC BY 4.0.
 
 ## Contact
 
-Questions, problems or suggestions are welcome: open an issue in this repository or write to **corresponding author  nbaygorrea@gmail.com**.
+Questions, problems or suggestions are welcome: open an issue in this repository or write to the corresponding author, **nbaygorrea@gmail.com**.

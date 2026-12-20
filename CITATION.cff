@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite the article (reference to be added after publication) and this repository as below."
+type: software
+title: "wflo-ga-iea37: code for 'How much of the gain obtained with a genetic algorithm comes from the optimizer? Wake criterion and wind-rose discretization in IEA Wind Task 37 wind farm layout optimization'"
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/NBC777/wflo-ga-iea37"
+authors:
+  - given-names: Gabriel Fernandes
+    family-names: Thomaz
+    affiliation: "Instituto de Pesquisas Eldorado; Universidade Estadual do Norte Fluminense Darcy Ribeiro (UENF)"
+  - given-names: Ana Luísa de Matos Machado
+    family-names: Cunha
+    affiliation: "Universidade Estadual do Norte Fluminense Darcy Ribeiro (UENF)"
+  - given-names: Nancy
+    family-names: Baygorrea
+    affiliation: "Universidade Estadual do Norte Fluminense Darcy Ribeiro (UENF)"
+    email: nbaygorrea@gmail.com
+keywords:
+  - wind farm layout optimization
+  - genetic algorithm
+  - wake model
+  - wind rose discretization
+  - IEA Wind Task 37
+  - benchmarking
+# After the Zenodo records are published, uncomment and fill in:
+# identifiers:
+#   - type: doi
+#     value: "10.5281/zenodo.XXXXXXX"
+#     description: "Per-run results (dataset)"
+# date-released: "2026-MM-DD"
+#
+# After the article is accepted, add:
+# preferred-citation:
+#   type: article
+#   authors:
+#     - given-names: Gabriel Fernandes
+#       family-names: Thomaz
+#     - given-names: Ana Luísa de Matos Machado
+#       family-names: Cunha
+#     - given-names: Nancy
+#       family-names: Baygorrea
+#   title: "..."
+#   journal: "Renewable Energy"
+#   year: 2027
+#   doi: "10.1016/..."

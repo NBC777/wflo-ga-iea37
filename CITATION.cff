@@ -26,9 +26,9 @@ keywords:
 # After the Zenodo records are published, uncomment and fill in:
 # identifiers:
 #   - type: doi
-#     value: "10.5281/zenodo.XXXXXXX"
+#     value: "10.5281/zenodo.25437203"
 #     description: "Per-run results (dataset)"
-# date-released: "2026-MM-DD"
+# date-released: "2026-12-20"
 #
 # After the article is accepted, add:
 # preferred-citation:

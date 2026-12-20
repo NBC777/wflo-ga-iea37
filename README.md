@@ -246,7 +246,7 @@ Baker, N. F., Stanley, A. P. J., Thomas, J. J., Ning, A., and Dykes, K. (2019). 
 
 ## Data
 
-The raw results are archived at Zenodo: **[DOI to be added]**. The record contains:
+The raw results are archived at Zenodo: **10.5281/zenodo.25437203**. The record contains:
 
 | File | Content |
 |---|---|
